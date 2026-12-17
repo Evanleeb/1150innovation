@@ -1,0 +1,7 @@
+name = "1150-innovation"
+compatibility_date = "2026-12-17"
+
+# Static-asset-only Worker. No server code: Cloudflare serves /public directly.
+[assets]
+directory = "./public"
+not_found_handling = "404-page"

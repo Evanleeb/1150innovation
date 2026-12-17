@@ -1,0 +1,12 @@
+{
+  "name": "1150-innovation",
+  "private": true,
+  "description": "1150 Innovation Center leasing microsite. A Leasing Room build.",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}
