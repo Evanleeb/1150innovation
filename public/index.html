@@ -102,20 +102,23 @@ section.alt { background:var(--alt); }
 .srow dd { margin:0; font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--soft); white-space:nowrap; padding-top:2px; }
 
 /* suite plan */
-.plan { background:var(--card); border:1px solid var(--line); padding:10px; overflow-x:auto; }
+.plan { background:var(--card); border:1px solid var(--line); overflow-x:auto; }
 .plan svg { display:block; width:100%; min-width:720px; height:auto; }
 .su { cursor:pointer; }
-.su rect { fill:#DCE6F0; stroke:#16233D; stroke-width:1.2; transition:fill .15s; }
-.su:hover rect { fill:#BCD4EA; }
-.su.on rect { fill:var(--sel); }
+.su rect { fill:rgba(255,255,255,.62); stroke:#16233D; stroke-width:3; transition:fill .15s; }
+.su:hover rect { fill:rgba(255,255,255,.9); }
+.su.on rect { fill:rgba(47,125,191,.93); }
 .su.on text { fill:#fff; }
 .su text { font-family:"Archivo",sans-serif; fill:#16233D; pointer-events:none; }
 .su:focus { outline:none; }
-.su:focus-visible rect { stroke:var(--blue); stroke-width:3; }
+.su:focus-visible rect { stroke:#fff; stroke-width:6; }
+.ptag rect { fill:rgba(22,35,61,.9); }
+.ptag text { font-family:"IBM Plex Mono",monospace; font-size:22px; letter-spacing:.16em; fill:#fff; text-transform:uppercase; }
+@media (max-width:760px) { .su .sf { display:none; } }
 .plbl { font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.16em; fill:#4A566B; text-transform:uppercase; }
 .legend { display:flex; flex-wrap:wrap; gap:8px 22px; align-items:center; margin:12px 0 0; font-size:12.5px; color:var(--soft); }
 .lg { display:inline-block; width:14px; height:14px; margin-right:7px; vertical-align:-2px; border:1px solid var(--ink); }
-.lg.av { background:#DCE6F0; } .lg.se { background:var(--sel); }
+.lg.av { background:#E4DCE2; } .lg.se { background:var(--sel); }
 .lgnote { margin-left:auto; }
 @media (max-width:760px) { .lgnote { margin-left:0; } }
 
@@ -217,19 +220,29 @@ tr.on .pick { background:var(--ink); color:#fff; }
 .cnote { font-size:11.5px; line-height:1.55; color:rgba(242,244,247,.55); margin-top:16px; }
 .cnote b { color:rgba(242,244,247,.85); font-weight:600; }
 
-/* compare slider */
-.cmp { position:relative; overflow:hidden; border:1px solid var(--line); user-select:none; aspect-ratio:1800/1140; background:#222; }
-.cmp > img { width:100%; height:100%; object-fit:cover; }
-.cmptop { position:absolute; inset:0; overflow:hidden; width:50%; }
-.cmptop img { position:absolute; top:0; left:0; height:100%; width:auto; max-width:none; }
-.cmpbar { position:absolute; top:0; bottom:0; left:50%; width:2px; background:#fff; transform:translateX(-1px); pointer-events:none; }
-.cmpbar span { position:absolute; top:50%; left:50%; width:38px; height:38px; margin:-19px 0 0 -19px; border-radius:50%;
-  background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.35); }
-.cmpbar span::before { content:"\2194"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--ink); font-size:18px; }
-.cmpl { position:absolute; bottom:12px; padding:5px 10px; background:rgba(22,35,61,.82); color:#fff;
-  font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; pointer-events:none; }
-.cmpl.l { left:12px; } .cmpl.r { right:12px; }
-.cmp input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:ew-resize; margin:0; }
+/* finish visualizer */
+.vizgrid { display:grid; grid-template-columns:1fr 300px; gap:clamp(20px,3vw,36px); align-items:start; }
+@media (max-width:900px) { .vizgrid { grid-template-columns:1fr; } }
+.viz { position:relative; isolation:isolate; overflow:hidden; border:1px solid var(--line); aspect-ratio:1800/1140; background:#222; }
+.viz img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.vgrey { opacity:0; transition:opacity .3s ease; }
+.vgrey.on { opacity:1; }
+.vt { position:absolute; inset:0; background-color:#fff; mix-blend-mode:multiply; transition:background-color .3s ease;
+  -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-size:100% 100%; mask-size:100% 100%; }
+.vwalls { -webkit-mask-image:url(assets/mask-walls.png); mask-image:url(assets/mask-walls.png); }
+.vfloor { transition:none; -webkit-mask-image:url(assets/mask-floor.png); mask-image:url(assets/mask-floor.png); }
+.vnote { position:absolute; left:12px; bottom:12px; padding:5px 10px; background:rgba(22,35,61,.82); color:#fff;
+  font-family:"IBM Plex Mono",monospace; font-size:9.5px; letter-spacing:.14em; text-transform:uppercase; }
+.swrow { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
+@media (max-width:900px) { .swrow { grid-template-columns:repeat(4,1fr); } }
+@media (max-width:520px) { .swrow { grid-template-columns:repeat(3,1fr); } }
+.sw { border:1px solid var(--line); background:var(--card); padding:0; cursor:pointer; text-align:left; font-family:inherit; color:var(--ink); }
+.sw i { display:block; height:40px; border-bottom:1px solid var(--line); }
+.sw span { display:block; font-size:11px; line-height:1.25; padding:6px 7px 7px; }
+.sw:hover { border-color:var(--soft); }
+.sw.on { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
+.sw.on span { font-weight:600; }
+.vsum { margin:22px 0 0; }
 .spacegrid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:18px; }
 @media (max-width:760px) { .spacegrid { grid-template-columns:1fr; } }
 
@@ -379,12 +392,12 @@ tr.on .pick { background:var(--ink); color:#fff; }
     <div class="sechead">
       <div class="kicker">Step 1 of 2</div>
       <h2 style="margin-top:12px;">Pick your suite</h2>
-      <p>Click a suite on the plan or in the table. Click the suite next to it to combine them.
+      <p>Click a suite on the site plan or in the table. Click the suite next to it to combine them.
          Both buildings use suite numbers 100 to 109, so each is shown with its building.</p>
     </div>
     <div class="plan" id="plan" aria-label="Suite plan"></div>
     <div class="legend"><span><i class="lg av"></i>Available</span><span><i class="lg se"></i>Selected</span>
-      <span class="lgnote">Storefronts and parking face outward. Loading doors open onto the shared truck court.</span></div>
+      <span class="lgnote">Site plan by CMBE Architecture. Storefronts face the parking; loading doors open onto the shared truck court.</span></div>
 
     <div class="pickbar" id="pickbar">
       <div class="pbmain">
@@ -543,14 +556,29 @@ tr.on .pick { background:var(--ink); color:#fff; }
       <div class="kicker">The space</div>
       <h2 style="margin-top:12px;">Light industrial with mezzanine offices</h2>
       <p>Each suite opens into double height space with glass fronted offices on two levels.
-         Drag the slider to compare the two wall finishes shown in the renderings.</p>
+         Try wall colors and concrete floor tones on the rendering to picture your own buildout.</p>
     </div>
-    <div class="cmp" id="cmp">
-      <img src="assets/interior-white.jpg" alt="Suite interior with white walls">
-      <div class="cmptop" id="cmptop"><img src="assets/interior-grey.jpg" alt="Suite interior with grey walls"></div>
-      <div class="cmpbar" id="cmpbar"><span></span></div>
-      <span class="cmpl l">Grey walls</span><span class="cmpl r">White walls</span>
-      <input type="range" id="cmprange" min="0" max="100" value="50" aria-label="Compare wall finishes">
+    <div class="vizgrid">
+      <div class="viz" id="viz">
+        <img src="assets/interior-white.jpg" alt="Suite interior rendering">
+        <img class="vgrey" id="vgrey" src="assets/interior-grey.jpg" alt="" aria-hidden="true">
+        <div class="vt vwalls" id="vwalls"></div>
+        <div class="vt vfloor" id="vfloor"></div>
+        <span class="vnote">Colors are simulated on the rendering</span>
+      </div>
+      <div class="vctl">
+        <div class="kicker">Office walls</div>
+        <div class="swrow" id="sw-walls"></div>
+        <div class="kicker" style="margin-top:22px;">Concrete floor</div>
+        <div class="swrow" id="sw-floor"></div>
+        <dl class="terms vsum">
+          <div><dt>Walls</dt><dd id="v-walls">White</dd></div>
+          <div><dt>Floor</dt><dd id="v-floor">Sealed concrete</dd></div>
+        </dl>
+        <p class="fine" style="margin-top:14px;">A way to picture your own buildout. The lease carries no
+          tenant improvement allowance, so finishes beyond the landlord's base building
+          specification are completed by the tenant at its own cost.</p>
+      </div>
     </div>
     <div class="spacegrid">
       <figure class="gcard" data-full="assets/unit-plan.jpg" data-cap="Typical suite layout, 3,502 SF" tabindex="0">
@@ -715,26 +743,28 @@ tr.on .pick { background:var(--ink); color:#fff; }
   }
 
   /* ---------- plan ---------- */
+  var GEO = {
+    1: { x:[380,508,630,752,871,992,1111,1232,1351,1473,1604], y:604, h:250 },
+    2: { x:[397,525,644,765,884,1005,1124,1245,1364,1485,1617], y:1019, h:253 }
+  };
+  function tag(x, y, w, label){
+    return '<g class="ptag"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="42"/>' +
+           '<text x="' + (x + w/2) + '" y="' + (y + 29) + '" text-anchor="middle">' + label + '</text></g>';
+  }
   function drawPlan(){
-    var X0 = 40, W = 860, H = 96, rowSF = ROW.reduce(function(a, r){ return a + r[4]; }, 0);
-    var svg = '<svg viewBox="0 0 1000 400" role="group" aria-label="Plan of both buildings">';
-    svg += '<rect x="930" y="20" width="44" height="360" fill="#D5DBE3"/>';
-    svg += '<text class="plbl" transform="translate(957,200) rotate(90)" text-anchor="middle">Broken Sound Blvd NW</text>';
-    svg += '<text class="plbl" x="40" y="32">Building 1 \u00b7 \u00b135,812 SF</text>';
-    svg += '<text class="plbl" x="900" y="32" text-anchor="end">\u2191 Lake and Broken Sound Pkwy NW</text>';
-    svg += '<text class="plbl" x="40" y="382">Building 2 \u00b7 \u00b135,812 SF</text>';
-    svg += '<rect x="40" y="148" width="860" height="104" fill="#EEF1F5"/>';
-    svg += '<text class="plbl" x="470" y="205" text-anchor="middle">64\' truck court \u00b7 grade level loading doors</text>';
+    var svg = '<svg viewBox="0 0 2090 1420" role="group" aria-label="Site plan of both buildings">' +
+              '<image href="assets/picker.jpg" x="0" y="0" width="2090" height="1420"/>';
+    svg += tag(380, 548, 360, 'Building 1') + tag(397, 1286, 360, 'Building 2') +
+           tag(810, 915, 400, 'Truck court') + tag(880, 170, 160, 'Lake');
     [1,2].forEach(function(b){
-      var x = X0, y = b === 1 ? 48 : 256;
+      var g = GEO[b];
       ROW.forEach(function(r, i){
-        var w = W * r[4] / rowSF;
+        var x = g.x[i], w = g.x[i+1] - x, cx = x + w/2, cy = g.y + g.h/2;
         svg += '<g class="su" data-b="' + b + '" data-i="' + i + '" role="button" tabindex="0" aria-pressed="false" ' +
                'aria-label="Building ' + b + ' Suite ' + r[0] + ', ' + fmt(r[4]) + ' square feet">' +
-               '<rect x="' + x.toFixed(1) + '" y="' + y + '" width="' + w.toFixed(1) + '" height="' + H + '"/>' +
-               '<text x="' + (x + w/2).toFixed(1) + '" y="' + (y + 46) + '" text-anchor="middle" font-size="17" font-weight="700">' + r[0] + '</text>' +
-               '<text x="' + (x + w/2).toFixed(1) + '" y="' + (y + 64) + '" text-anchor="middle" font-size="10.5">' + fmt(r[4]) + ' SF</text></g>';
-        x += w;
+               '<rect x="' + x + '" y="' + g.y + '" width="' + w + '" height="' + g.h + '"/>' +
+               '<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="36" font-weight="700">' + r[0] + '</text>' +
+               '<text class="sf" x="' + cx + '" y="' + (cy + 34) + '" text-anchor="middle" font-size="19">' + fmt(r[4]) + ' SF</text></g>';
       });
     });
     $('plan').innerHTML = svg + '</svg>';
@@ -945,12 +975,47 @@ tr.on .pick { background:var(--ink); color:#fff; }
   }
   IDS.forEach(function(k){ el[k].addEventListener('input', calc); });
 
-  /* ---------- wall finish compare ---------- */
-  var rng = $('cmprange');
-  function cmp(){ $('cmptop').style.width = rng.value + '%'; $('cmpbar').style.left = rng.value + '%'; }
-  rng.addEventListener('input', cmp);
-  function fitCmp(){ $('cmptop').querySelector('img').style.width = $('cmp').clientWidth + 'px'; }
-  window.addEventListener('resize', fitCmp); window.addEventListener('load', fitCmp); fitCmp(); cmp();
+  /* ---------- finish visualizer ---------- */
+  var WALLS = [
+    { n:'White', c:'#FFFFFF', sw:'#F3F1EC' },
+    { n:'Textured grey', grey:true, sw:'#6F6A66' },
+    { n:'Greige', c:'#D9D0BF' },
+    { n:'Sage', c:'#B9C4AE' },
+    { n:'Slate blue', c:'#8FA3B5' },
+    { n:'Navy', c:'#3B4C6B' },
+    { n:'Charcoal', c:'#50555B' }
+  ];
+  var FLOORS = [
+    { n:'Sealed concrete', c:'#FFFFFF', sw:'#8C8780' },
+    { n:'Light polish', c:'#3A3C40', mode:'screen', sw:'#A9A6A0' },
+    { n:'Warm sand', c:'#E6D3B5', sw:'#857B69' },
+    { n:'Slate', c:'#9FB0BC', sw:'#59626A' },
+    { n:'Graphite', c:'#767C86', sw:'#43474D' }
+  ];
+  function swatches(host, list, pick){
+    host.innerHTML = list.map(function(o, i){
+      return '<button type="button" class="sw' + (i ? '' : ' on') + '" data-i="' + i + '" aria-pressed="' + (i ? 'false' : 'true') +
+             '"><i style="background:' + (o.sw || o.c) + '"></i><span>' + o.n + '</span></button>';
+    }).join('');
+    host.querySelectorAll('.sw').forEach(function(b){
+      b.addEventListener('click', function(){
+        host.querySelectorAll('.sw').forEach(function(x){ x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+        b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); pick(list[+b.dataset.i]);
+      });
+    });
+  }
+  swatches($('sw-walls'), WALLS, function(o){
+    $('vgrey').classList.toggle('on', !!o.grey);
+    $('vwalls').style.backgroundColor = o.grey ? '#FFFFFF' : o.c;
+    $('v-walls').textContent = o.n;
+  });
+  swatches($('sw-floor'), FLOORS, function(o){
+    var f = $('vfloor');
+    f.style.mixBlendMode = o.mode || 'multiply';
+    f.style.backgroundColor = o.c;
+    $('v-floor').textContent = o.n;
+  });
+  $('vfloor').style.backgroundColor = '#FFFFFF';
 
   /* ---------- lightbox with pan and zoom ---------- */
   var lb = $('lb'), stage = $('lbstage'), lbimg = $('lbimg'), st = { s:1, x:0, y:0, drag:false, px:0, py:0 };
