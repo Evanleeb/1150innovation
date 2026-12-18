@@ -1,7 +1,8 @@
 # 1150 Innovation Center
 
 Leasing microsite for 1150 Broken Sound Parkway NW, Boca Raton.
-Twenty industrial flex condominiums for sale. A Leasing Room build.
+Twenty light industrial suites for lease, with a suite picker, a letter of intent builder
+and a lease to own option. A Leasing Room build.
 
 ## Structure
 
@@ -9,7 +10,6 @@ Twenty industrial flex condominiums for sale. A Leasing Room build.
     public/            everything served
       index.html       the whole site: one file, fonts inlined
       assets/          renderings, plans, PDFs, QR code
-      assets/mat/      generated finish-selector material tiles
       _headers         cache policy
       robots.txt
 
@@ -28,5 +28,6 @@ Manual deploy:
 - The QR code in `assets/qr.png` and the `og:` / `canonical` tags in
   `index.html` are hardcoded to the live URL. Both must be updated together
   if the domain changes.
-- The interior photograph in the Finishes section is from a separate car
-  condo project and is captioned as such.
+- Lease terms (rent, term, escalations, purchase price) are constants at the top of
+  the script in `index.html`: RENT, ESC, TERM, PRICE. Suite areas are in ROW.
+- The LOI is produced in the browser. Nothing is stored or sent to a server.
